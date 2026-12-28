@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>minibank registration website</title>
+        <link rel="stylesheet" href="style.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="scripts.js" defer></script>
+    </head>
+
+    <body class="register">
+        <header>
+            <h2>Registration</h2>
+        </header>
+        <main>
+            <form>
+                <p id="registration-message"></p>
+                <section class="credentials">
+                    
+                    <div class="names">
+                        <div class = left>
+                            <h5><label for="firstName">First Name:</label></h5>
+                            <input type="text" id = "firstName" name="firstName" required>
+                        </div>
+
+                        <div class = right>
+                            <h5><label for="lastName">last Name:</label></h5>
+                            <input type="text" id = "lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="e-mail">
+                        <h5><label for="e-mail">E-mail:</label></h5>
+                        <input type="email" id = "e-mail" name="e-mail" required>
+                    </div>
+
+                    <div class="password">
+                        <h5><label for="password">Enter Password:</label></h5>
+                        <input type="password" id = "password" name="password" required>
+                    </div>
+                    
+                    <div class="confirmPassword">
+                        <h5><label for="ConfirmPassword">Confirm Password:</label></h5>
+                        <input type="password" id = "ConfirmPassword" name="ConfirmPassword" required>
+                    </div>
+                </section>
+
+                <section class="buttonTwo">
+                    <div id = "buttonTwo">
+                        <button type="submit">Register</button>
+                    </div>
+                </section>
+
+                <section id = "login-link">
+                    <div>
+                        <a href="login.html" >Already have an account? Log in</a>
+                    </div>
+                </section>
+            </form>
+        </main>
+    </body>
+</html>

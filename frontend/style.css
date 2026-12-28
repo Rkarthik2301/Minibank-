@@ -1,0 +1,209 @@
+body {
+    background-color: #F3F4F6;
+    margin: auto;
+    color: #111827;
+    min-height: 100vh;
+    font-family: Arial,sans-serif;
+    width: 600px;
+    box-sizing: border-box;
+}
+
+main {
+    max-width:600px;
+    width:100%;
+    margin: 40px auto;
+    padding: 32px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    h2{
+        margin-top: 0;
+    }
+}
+
+header {
+    h1{
+        font: size 24px;
+        margin-bottom: 8px;
+        font-weight: 700;
+        padding-bottom: 0px;
+    }
+
+    p{
+        font-size: 14px;
+        color:#6B7280;
+        margin-top: 0;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        #logoutButton {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: auto;
+            padding: 10px 20px;
+            z-index: 10;
+        }
+    }
+}
+
+.section-heading{
+            p{
+                color:#6B7280;
+                font-size: 14px;
+                margin-top: 14px;
+            } 
+
+            h2{
+                font-size: 16px;
+                margin-top: 24px;
+                margin-bottom: 16px;
+            }
+    }
+
+.AB{
+    border-bottom: 1px solid #E5E7EB;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.account-details{
+    text-align: right;
+}
+
+.Transaction-history{
+    .section-heading{
+        color: #111827;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .transaction {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 18px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+
+        background-color: white;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .transaction-details h3 {
+        margin: 0;
+        font-size: 16px;
+        color: #222;
+    }
+
+    .transaction-details p {
+        margin: 0;
+        font-size: 13px;
+        color: #777;
+    }
+
+    .transaction-amount {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .transaction.debit .transaction-amount {
+        color: #dc2626;
+    }
+
+    .transaction.credit .transaction-amount {
+        color: #16a34a;
+    }
+
+}
+
+.Transfer-money{
+        border-bottom: 1px solid #E5E7EB;
+        form{
+           padding-bottom: 24px;
+           border-bottom: 1px solid #E5E7EB; 
+           box-sizing: border-box;
+        }
+
+        h2{
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .input{
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            input{
+            border:1px solid #D1D5DB
+            border-radius 6px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            }
+            
+        }
+        button{
+            width:100%;
+            padding: 12px;
+            background-color: #2563EB;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px ;
+            margin-top:6px ;
+        }
+    }
+
+
+.names{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+   .left,.right {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .names {
+        flex-direction: column;
+    }
+}
+
+input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 32px ;
+    }
+
+button{
+            width:100%;
+            padding: 12px;
+            background-color: #f4aa34;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px ;
+            margin-top:6px ;
+        }
+
+body.register{
+    main{
+        background-color: rgba(47, 91, 47, 0.74);
+    }
+}
