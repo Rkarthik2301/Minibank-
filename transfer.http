@@ -1,7 +1,0 @@
-POST http://127.0.0.1:5000/api/transfers
-Content-Type: application/json
-
-{
-    "recipient": "965458410092",
-    "amount": "3000.00"
-}
