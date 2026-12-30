@@ -1,0 +1,318 @@
+# MiniBank
+
+MiniBank is a simple digital banking web application built using **Python, Flask, PostgreSQL, Docker, and GitHub Container Registry (GHCR)**.
+
+It allows users to register, log in, view their account balance, transfer money to other users, and view their transaction history.
+
+The application is distributed as a pre-built Docker image. Users do not need to download the source code or install Python and PostgreSQL separately.
+
+## Features
+
+- User registration and login
+- Session-based authentication
+- Account number and balance display
+- Money transfers between users
+- Transaction history
+- Administrative account funding
+- PostgreSQL database
+- Persistent database storage
+- Docker-based deployment
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| PostgreSQL | Database |
+| HTML, CSS, JavaScript | Frontend |
+| Gunicorn | Production application server |
+| Docker | Containerization |
+| Docker Compose | Multi-container deployment |
+| GitHub Actions | Automated testing and image publishing |
+| GHCR | Docker image registry |
+
+## Docker Image
+
+The MiniBank application image is publicly available on GitHub Container Registry.
+
+**Image:**
+
+```text
+ghcr.io/rkarthik2301/minibank-web:latest
+```
+
+Anyone can pull this image without GitHub authentication.
+
+## Requirements
+
+Before starting, install:
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) or Docker Engine
+- Docker Compose
+- Git is not required
+- `curl` for downloading deployment files
+- OpenSSL for generating secure secrets
+
+You do not need to install Python or PostgreSQL separately.
+
+## Getting Started
+
+Follow these steps to run MiniBank on your machine.
+
+### Step 1: Create the deployment directory
+
+```bash
+mkdir minibank
+cd minibank
+```
+
+Create the deployment subdirectory:
+
+```bash
+mkdir deployment
+```
+
+### Step 2: Download the required deployment files
+
+You do not need to clone the entire repository.
+
+Download only the following four files:
+
+```bash
+curl -L https://raw.githubusercontent.com/Rkarthik2301/Minibank-/master/deployment/compose.yaml -o deployment/compose.yaml
+
+curl -L https://raw.githubusercontent.com/Rkarthik2301/Minibank-/master/deployment/init-db.sh -o deployment/init-db.sh
+
+curl -L https://raw.githubusercontent.com/Rkarthik2301/Minibank-/master/deployment/.env.example -o deployment/.env.example
+
+curl -L https://raw.githubusercontent.com/Rkarthik2301/Minibank-/master/schema.sql -o schema.sql
+```
+
+Your directory structure should now look like this:
+
+```text
+minibank/
+│
+├── schema.sql
+│
+└── deployment/
+    ├── compose.yaml
+    ├── init-db.sh
+    └── .env.example
+```
+
+These files are sufficient to deploy MiniBank. The application source code is already included in the Docker image.
+
+### Step 3: Configure environment variables
+
+Navigate into the deployment directory:
+
+```bash
+cd deployment
+```
+
+Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+Open it:
+
+```bash
+nano .env
+```
+
+It contains:
+
+```env
+POSTGRES_ADMIN_PASSWORD=change_this_admin_password
+
+MINIBANK_DB_NAME=minibank
+MINIBANK_DB_USER=minibank_user
+MINIBANK_DB_PASSWORD=change_this_app_password
+
+SECRET_KEY=replace_with_a_long_random_secret
+```
+
+Replace the example passwords and secret key with your own secure values.
+
+Generate random secrets using:
+
+```bash
+openssl rand -hex 32
+```
+
+Generate separate values for all three secrets.
+
+Save the file.
+
+**Important:** Never share or publish your `.env` file. It contains sensitive credentials.
+
+### Step 4: Pull the Docker image
+
+Pull the pre-built MiniBank image:
+
+```bash
+docker pull ghcr.io/rkarthik2301/minibank-web:latest
+```
+
+No GitHub login is required because the package is public.
+
+### Step 5: Start MiniBank
+
+Make sure you are inside the `deployment` directory.
+
+Run:
+
+```bash
+docker compose up -d
+```
+
+Docker Compose automatically:
+
+1. Creates the application and PostgreSQL containers.
+2. Creates a private network for communication between the containers.
+3. Initializes the database and creates the required tables.
+4. Creates a persistent volume for database storage.
+5. Starts the application.
+
+The database initialization script runs automatically when PostgreSQL initializes a new, empty data volume.
+
+### Step 6: Verify the containers
+
+Check the container status:
+
+```bash
+docker compose ps
+```
+
+Both `web` and `db` services should be running. Wait for the database health check to pass.
+
+To view application logs:
+
+```bash
+docker compose logs web
+```
+
+To view database logs:
+
+```bash
+docker compose logs db
+```
+
+### Step 7: Access MiniBank
+
+Open your browser and visit:
+
+```text
+http://localhost:5000
+```
+
+Register an account, log in, and start using MiniBank.
+
+## Managing the Application
+
+Execute these commands from the `deployment` directory.
+
+### Stop the containers
+
+```bash
+docker compose stop
+```
+
+### Start the containers again
+
+```bash
+docker compose start
+```
+
+### Restart the containers
+
+```bash
+docker compose restart
+```
+
+### Remove the containers
+
+```bash
+docker compose down
+```
+
+This removes the containers and network but preserves the database volume and its data.
+
+**Warning:** The following command permanently deletes the database volume and all stored database data:
+
+```bash
+docker compose down -v
+```
+
+Only use it when you intentionally want to reset the database.
+
+## Updating MiniBank
+
+When a newer application image is published to GHCR, navigate into the deployment directory and run:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Docker downloads the latest image and recreates the application container when needed.
+
+Your PostgreSQL data remains stored in its persistent volume.
+
+## Architecture
+
+```text
+                Web Browser
+                     |
+                     | HTTP :5000
+                     |
+              MiniBank Web
+                Container
+                     |
+                     | Private Docker Network
+                     |
+               PostgreSQL
+                Container
+                     |
+                     |
+             Persistent Volume
+```
+
+- The web container runs the Flask application using Gunicorn.
+- The database container runs PostgreSQL.
+- Both containers communicate through a private Docker network.
+- The database is not directly exposed to the host network.
+- A persistent Docker volume stores database data even when containers are removed or restarted.
+
+## CI/CD Pipeline
+
+GitHub Actions automates testing and Docker image publishing.
+
+The workflow:
+
+1. Runs automated tests using pytest.
+2. Starts a PostgreSQL service for testing.
+3. Builds the Docker image if the tests pass.
+4. Publishes the image to GitHub Container Registry.
+
+The published image can then be pulled by anyone using Docker.
+
+## Important Notes
+
+- Each installation has its own PostgreSQL database and persistent volume.
+- Database initialization runs only when the database volume is first initialized.
+- Each user must configure their own environment variables.
+- Do not use real financial information or real money.
+- This is an educational project and is not intended for real banking or financial transactions.
+
+## Repository
+
+[MiniBank GitHub Repository](https://github.com/Rkarthik2301/Minibank-)
+
+## Docker Image
+
+[MiniBank on GitHub Container Registry](https://github.com/users/Rkarthik2301/packages/container/package/minibank-web)
