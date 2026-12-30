@@ -1,7 +1,0 @@
-POST http://127.0.0.1:5000/api/admin/fund
-Content-Type: application/json
-
-{
-    "accountNumber": "551758923693",
-    "amount": "5000.00"
-}

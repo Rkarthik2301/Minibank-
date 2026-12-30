@@ -1,13 +1,13 @@
 import psycopg
-from backend.config import Config
+from flask import current_app
 
 def get_db_connection():
     connection = psycopg.connect(
-        host=Config.DB_HOST,
-        port=Config.DB_PORT,
-        dbname=Config.DB_NAME,
-        user=Config.DB_USER,
-        password=Config.DB_PASSWORD
+        host=current_app.config["DB_HOST"],
+        port=current_app.config["DB_PORT"],
+        dbname=current_app.config["DB_NAME"],
+        user=current_app.config["DB_USER"],
+        password=current_app.config["DB_PASSWORD"]
     )
 
     return connection
