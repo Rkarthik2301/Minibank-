@@ -37,7 +37,7 @@ CREATE TABLE minibank.accounts (
     id bigint NOT NULL,
     user_id bigint NOT NULL,
     account_number character varying(20) NOT NULL,
-    balance numeric(15,2) DEFAULT 10000.00 NOT NULL,
+    balance numeric(15,2) DEFAULT 0.00 NOT NULL,
     created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     CONSTRAINT positive_balance CHECK ((balance >= (0)::numeric))
 );
