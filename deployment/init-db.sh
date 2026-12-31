@@ -24,6 +24,6 @@ psql \
     --username "$MINIBANK_DB_USER" \
     --dbname "$MINIBANK_DB_NAME" \
     --set=ON_ERROR_STOP=1 \
-    --file=/schema/schema.sql
+    --file=/tmp/schema.sql
 
 echo "MiniBank database initialization completed."

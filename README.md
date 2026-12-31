@@ -212,6 +212,46 @@ http://localhost:5000
 
 Register an account, log in, and start using MiniBank.
 
+### Step 8: Access Prometheus
+
+Open your browser and visit:
+
+```text
+http://localhost:9090
+```
+
+1. You will be directed to the home page.
+2. Check uptime by clicking status -> target health.
+3. If the status is "Up" then prometheus is working correctly.
+4. You can query Prometheus in the query section using PromQL
+
+eg: ```bash
+flask_http_request_total```
+
+### Step 9: Access Grafana
+
+Open your browser and visit:
+
+```text
+http://localhost:3000
+```
+
+#### Connecting Prometheus and Grafana
+1. Open connections -> add a new connection
+2. Select Prometheus -> add new data source
+3. Enter ```http://prometheus:9090``` as connection url
+4. Scroll down and click "save and test"
+
+#### Creating visualizations
+1. Select Dashboards in the side bar
+2. Click New->New Dashboard
+3. Click Add Panel
+4. You will be given a prometheus query bar below the panel
+5. Enter a query
+6. Select a time range 
+7. Select the required visualization from the right side
+8. Enter the panel name and save
+
 ## Managing the Application
 
 Execute these commands from the `deployment` directory.
