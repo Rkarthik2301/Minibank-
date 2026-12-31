@@ -341,7 +341,7 @@ An admin can fund another user's account by sending a POST request to the admin 
 Create another http file to send funding and execute the following http request.
 
 **Request:**
-
+ 
 ```http
 POST http://localhost:5000/api/admin/fund
 Content-Type: application/json
