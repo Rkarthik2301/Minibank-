@@ -252,6 +252,128 @@ http://localhost:3000
 7. Select the required visualization from the right side
 8. Enter the panel name and save
 
+## Creating the First Admin
+
+### Step 1: Register an account
+
+1. Start MiniBank using Docker Compose.
+2. Open the MiniBank website.
+3. Register an account using your details.
+4. Remember the email address used during registration.
+
+### Step 2: Connect to the PostgreSQL container
+
+Open a terminal in the `deployment` directory, where `compose.yml` is located.
+
+Execute:
+
+```bash
+docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
+
+This command:
+- `docker compose exec`: executes a command inside an already-running container.
+- `db`: specifies the PostgreSQL service defined in `compose.yml`.
+- `sh -c`: runs the following command through the container's shell.
+- `psql`: starts the PostgreSQL interactive terminal.
+- `-U "$POSTGRES_USER"`: connects using the PostgreSQL username configured in the container.
+- `-d "$POSTGRES_DB"`: connects to the configured PostgreSQL database.
+
+### Step 3: Promote the account to admin
+
+After connecting to PostgreSQL, execute the following SQL command, replacing the email with the email address used during registration:
+
+```sql
+BEGIN;
+
+UPDATE minibank.users
+SET role = 'admin'
+WHERE email = 'your-email@example.com';
+
+COMMIT;
+```
+
+Verify that the account has been promoted:
+
+```sql
+SELECT id, email, role
+FROM minibank.users
+WHERE email = 'your-email@example.com';
+```
+
+The role should display `admin`.
+
+Exit the PostgreSQL terminal:
+
+```sql
+\q
+```
+
+### Step 4: Log in using a REST client
+
+After promoting the account, log in again to establish an authenticated session.
+
+Create a POST request in a REST client such as downloading the VS Code REST Client extension.
+
+Create a file in root directory with ".http" extension then enter the given request inside the file.
+eg:```login_request.http```
+
+**Request:**
+
+```http
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+    "email": "your-email@example.com",
+    "password": "your-password"
+}
+```
+
+A successful login should return a success response and establish an authenticated session.
+
+Keep the session cookie returned by the login response. It is required for the admin funding request.
+
+### Step 5: Fund an account using a REST client
+
+An admin can fund another user's account by sending a POST request to the admin funding endpoint.
+
+Create another http file to send funding and execute the following http request.
+
+**Request:**
+
+```http
+POST http://localhost:5000/api/admin/fund
+Content-Type: application/json
+Cookie: session=YOUR_ADMIN_SESSION_COOKIE
+```
+
+**Request body:**
+
+```json
+{
+    "account_number": "1234567890",
+    "amount": 5000
+}
+```
+
+Replace the account number and amount with the actual recipient account number and desired funding amount.
+
+If using the VS Code REST Client extension, its cookie jar can retain cookies received from the login response. If it does not automatically send the session cookie, copy the session cookie from the login response and add it to the funding request.
+
+**Expected result:**
+
+A successful request should return a success response containing the updated account balance.
+
+### Important Notes
+
+- The SQL command must be executed against your own MiniBank database.
+- Register the account before executing the SQL command.
+- Log in again after changing the role so the application can establish the appropriate authenticated session.
+- The admin funding endpoint is different from a normal user-to-user transfer. It adds funds to an account rather than transferring funds from another user's account.
+- Keep database credentials, passwords, and admin session cookies private.
+- This procedure is intended for creating the first admin in a new MiniBank installation.
+
 ## Managing the Application
 
 Execute these commands from the `deployment` directory.
