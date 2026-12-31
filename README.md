@@ -239,7 +239,7 @@ http://localhost:3000
 #### Connecting Prometheus and Grafana
 1. Open connections -> add a new connection
 2. Select Prometheus -> add new data source
-3. Enter ```text http://prometheus:9090``` as connection url
+3. Enter ```http://prometheus:9090``` as connection url
 4. Scroll down and click "save and test"
 
 #### Creating visualizations
